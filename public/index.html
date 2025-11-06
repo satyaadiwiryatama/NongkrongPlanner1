@@ -12,6 +12,7 @@
       rel="stylesheet"
     />
   </head>
+
   <body>
     <!--Header-->
     <header>
@@ -29,82 +30,123 @@
         <a href="register.html" class="register-btn">Register</a>
       </div>
     </header>
-    <!--Home-->
+
+    <!-- ✅ FULLSCREEN SLIDER (Seperti UNUD) -->
     <section id="home">
-      <div class="home-content">
-        <h1>PLAN HANGOUTS<br />WITHOUT<br />THE CHAOS!</h1>
-        <a href="#About" class="btn">Get Started</a>
+      <div class="slider">
+        <!-- Slide 1 -->
+        <div class="slide active">
+          <img src="image/hangout.jpg" alt="Hangout" />
+          <div class="hero-text">
+            <h1><span class="highlight">PLAN</span> HANGOUTS TANPA RIBET</h1>
+            <p>Buat rencana nongkrong tanpa debat panjang di grup chat.</p>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="slide">
+          <img src="image/hangout1.jpg" alt="Group Chat" />
+          <div class="hero-text">
+            <h1><span class="highlight">NO MORE</span> CHAT CHAOS</h1>
+            <p>Semua voting dan lokasi langsung dalam 1 aplikasi.</p>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="slide">
+          <img src="image/2025-11-05 22.16.26.jpg" alt="Map" />
+          <div class="hero-text">
+            <h1><span class="highlight">PILIH</span> TEMPAT TERBAIK</h1>
+            <p>Gunakan Google Maps untuk pilih lokasi nongkrong favorit.</p>
+          </div>
+        </div>
+
+        <!-- Tombol Panah -->
+        <button class="prev">&#10094;</button>
+        <button class="next">&#10095;</button>
       </div>
     </section>
-    <section id="About">
-      <div class="about-content">
-        <div class="about-text">
-          <h1>
-            <span class="brown">Tired of</span>
-            <span class="orange">endless debates</span>
-            <span class="brown">about</span>
-            <span class="orange">where</span>
-            <span class="brown">and</span>
-            <span class="orange">when</span>
-            <span class="brown">to hang out?</span>
-          </h1>
-          <p>
-            <span class="brown">With</span>
-            <span class="pink">Nongkrong Planner</span>
-            <span class="brown"
-              >, everyone can vote<br />for the best time and place.</span
-            >
-          </p>
-          <p>
-            <span class="pink">No more</span>
-            <span class="brown">group chat chaos!</span>
-          </p>
-        </div>
-        <div class="about-image">
-          <img src="image/hangout.jpg" alt="hangout illustration" />
-        </div>
-      </div>
+
+    <!-- About -->
+    <!-- About -->
+    <section id="about" class="about-section">
+      <h2 class="about-title">Popular This Week</h2>
+
+      <ul class="card-list">
+        <li class="card">
+          <img src="image/hangout1.jpg" alt="" />
+          <div class="content">
+            <h2>Nongkrong1</h2>
+            <p>2.15 ETH • 35K Likes</p>
+          </div>
+        </li>
+        <li class="card">
+          <img src="image/2025-11-05 22.17.01.jpg" alt="" />
+          <div class="content">
+            <h2>Nongkrong2</h2>
+            <p>1.89 ETH • 42K Likes</p>
+          </div>
+        </li>
+        <li class="card highlight">
+          <img src="image/2025-11-05 22.16.47.jpg" alt="" />
+          <div class="content">
+            <h2>Nongkrong6</h2>
+            <p>2.45 ETH • 50K Likes</p>
+          </div>
+        </li>
+        <li class="card">
+          <img src="image/2025-11-05 22.16.26.jpg" alt="" />
+          <div class="content">
+            <h2>Nongkrong3</h2>
+            <p>1.57 ETH • 37K Likes</p>
+          </div>
+        </li>
+        <li class="card">
+          <img src="image/hangout.jpg" alt="" />
+          <div class="content">
+            <h2>Nongkrong1</h2>
+            <p>1.30 ETH • 41K Likes</p>
+          </div>
+        </li>
+      </ul>
     </section>
+
+    <!-- Features -->
     <section id="Features">
       <div class="features-content">
         <div class="features-grid">
-          <!-- Row 1 -->
           <div class="feature-card">
             <h3>Easy Auth</h3>
-            <p>
-              Quick register and login. No hassle, just start creating awesome
-              events
-            </p>
+            <p>Quick register and login.</p>
           </div>
           <div class="feature-card">
             <h3>Create Unique Events</h3>
-            <p>Each event gets its own page and shareable link</p>
+            <p>Each event gets its own link.</p>
           </div>
           <div class="feature-card">
             <h3>Schedule Voting</h3>
-            <p>Let everyone vote for their availability</p>
+            <p>Vote tanggal & waktu.</p>
           </div>
-
-          <!-- Row 2 -->
           <div class="feature-card">
             <h3>Location Picker</h3>
-            <p>Choose the best cafe or restaurant using Google Maps</p>
+            <p>Google Maps langsung.</p>
           </div>
           <div class="feature-card">
             <h3>Organized Chat</h3>
-            <p>Keep the conversation going right where the plan happens</p>
+            <p>Chat tetap rapi.</p>
           </div>
           <div class="feature-card">
             <h3>Split Bill Calculator</h3>
-            <p>No more awkward math... split the bill fairly in seconds</p>
+            <p>Hitung patungan otomatis.</p>
           </div>
         </div>
       </div>
     </section>
+
     <!-- Footer -->
     <footer>
       <div class="footer-links">
-        <a href="#about">About</a>
+        <a href="#About">About</a>
         <a href="#contact">Contact</a>
         <a href="#terms">Terms</a>
         <a href="#privacy">Privacy</a>
@@ -113,5 +155,33 @@
         <p>2025 Nongkrong Planner. All rights reserved.</p>
       </div>
     </footer>
+
+    <!-- ✅ JS Slider -->
+    <script>
+      let current = 0;
+      const slides = document.querySelectorAll(".slide");
+      const nextBtn = document.querySelector(".next");
+      const prevBtn = document.querySelector(".prev");
+
+      function showSlide(index) {
+        slides.forEach((slide) => slide.classList.remove("active"));
+        slides[index].classList.add("active");
+      }
+
+      nextBtn.addEventListener("click", () => {
+        current = (current + 1) % slides.length;
+        showSlide(current);
+      });
+
+      prevBtn.addEventListener("click", () => {
+        current = (current - 1 + slides.length) % slides.length;
+        showSlide(current);
+      });
+
+      setInterval(() => {
+        current = (current + 1) % slides.length;
+        showSlide(current);
+      }, 5000);
+    </script>
   </body>
 </html>

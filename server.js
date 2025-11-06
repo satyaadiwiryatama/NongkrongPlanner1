@@ -4,7 +4,6 @@ const app = express();
 const path = require("path");
 const PORT = 3000;
 
-// Middleware untuk file statis (HTML, CSS, JS)
 app.use(express.static(path.join(__dirname, "public")));
 
 app.get("/", (req, res) => {
