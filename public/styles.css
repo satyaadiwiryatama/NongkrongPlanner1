@@ -1,17 +1,26 @@
-/* Global reset */
+/* ===========================
+   GLOBAL STYLE
+=========================== */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: "Arbutus", serif;
   color: white;
   overflow-x: hidden;
+  background-color: #fff;
 }
 
-/* HEADER TRANSPARAN BLUR */
+/* ===========================
+   HEADER (TRANSPARAN + BLUR)
+=========================== */
 header {
   position: fixed;
   top: 0;
@@ -42,21 +51,21 @@ nav ul li a {
   color: white;
   text-decoration: none;
   font-size: 16px;
-  transition: 0.3s;
+  transition: color 0.3s;
 }
 
 nav ul li a:hover {
   color: #ffd200;
 }
 
-.auth-buttons .login-btn,
-.auth-buttons .register-btn {
+/* AUTH BUTTONS */
+.auth-buttons a {
   text-decoration: none;
   padding: 6px 15px;
   margin-left: 10px;
   border-radius: 20px;
   font-size: 14px;
-  transition: 0.3s;
+  transition: all 0.3s;
 }
 
 .login-btn {
@@ -78,7 +87,9 @@ nav ul li a:hover {
   background: #ffb300;
 }
 
-/*  FULLSCREEN SLIDER */
+/* ===========================
+   SLIDER / HERO SECTION
+=========================== */
 #home {
   width: 100%;
   height: 100vh;
@@ -96,8 +107,7 @@ nav ul li a:hover {
   width: 100%;
   height: 100%;
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
   opacity: 0;
   transition: opacity 1s ease;
 }
@@ -114,6 +124,7 @@ nav ul li a:hover {
   filter: brightness(60%);
 }
 
+/* TEXT OVER SLIDER */
 .hero-text {
   position: absolute;
   bottom: 20%;
@@ -137,7 +148,7 @@ nav ul li a:hover {
   color: white;
 }
 
-/* Tombol panah */
+/* ARROWS */
 .prev,
 .next {
   position: absolute;
@@ -151,7 +162,7 @@ nav ul li a:hover {
   cursor: pointer;
   border-radius: 4px;
   z-index: 3;
-  transition: 0.3s;
+  transition: background 0.3s;
 }
 
 .prev:hover,
@@ -166,156 +177,134 @@ nav ul li a:hover {
   right: 20px;
 }
 
-/*About*/
-/* Container utama */
-/* Background full seperti features/home */
+/* ===========================
+   ABOUT SECTION
+=========================== */
+#about {
+  scroll-margin-top: 80px; /* agar tidak ketindih navbar */
+}
+
 .about-section {
-  width: 100%;
-  padding: 60px 0;
-  background: linear-gradient(135deg, #bc430d 0%, #982d09 50%, #6b1f06 100%);
+  padding: 80px 20px 0px;
+  background-color: #fff;
   text-align: center;
-  color: #fff;
 }
 
 .about-title {
   font-size: 2rem;
-  font-weight: bold;
-  margin-bottom: 40px;
-  letter-spacing: 1px;
+  font-weight: 800;
   color: #ffd200;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  margin-bottom: 50px;
 }
 
-/* Card Container */
+/* Popular This Week Cards */
 .card-list {
   display: flex;
-  gap: 25px;
+  flex-wrap: wrap;
   justify-content: center;
-  flex-wrap: nowrap;
-  padding: 0;
+  gap: 25px;
+  /* margin-bottom: 100px; */
   list-style: none;
 }
 
-/* Animation styles */
 .card {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-}
-
-.card-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Staggered animation delay for cards */
-.card:nth-child(1) {
-  transition-delay: 0.1s;
-}
-.card:nth-child(2) {
-  transition-delay: 0.2s;
-}
-.card:nth-child(3) {
-  transition-delay: 0.3s;
-}
-.card:nth-child(4) {
-  transition-delay: 0.4s;
-}
-.card:nth-child(5) {
-  transition-delay: 0.5s;
-}
-
-/* Card Style */
-.card {
-  position: relative;
-  width: 140px;
-  height: 300px;
+  background-color: #fff;
   border-radius: 20px;
   overflow: hidden;
-  transition: all 0.4s ease;
-  box-shadow: 0 6px 15px rgba(188, 67, 13, 0.3);
-  cursor: pointer;
-  border: 2px solid rgba(188, 67, 13, 0.2);
+  width: 200px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
 }
 
-/* Card gambar */
 .card img {
   width: 100%;
-  height: 100%;
+  height: 180px;
   object-fit: cover;
-  transition: transform 0.4s ease;
 }
 
-/* Card membesar saat hover */
-.card:hover {
-  width: 220px;
-  height: 320px;
-}
-
-/* Highlight card di tengah langsung besar */
-.card.highlight {
-  width: 220px;
-  height: 320px;
-}
-
-/* Text overlay */
 .card .content {
-  position: absolute;
-  bottom: 0;
-  width: 100%;
   padding: 15px;
-  color: white;
-  background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
-  opacity: 0;
-  transition: opacity 0.4s ease;
 }
 
-.card:hover .content,
-.card.highlight .content {
-  opacity: 1;
-}
-
-.card .content h2 {
-  margin: 0;
+.card h2 {
   font-size: 1.1rem;
-}
-
-.card .content p {
-  font-size: 0.8rem;
-  opacity: 0.9;
-}
-/* Smooth Scroll ke semua section */
-html {
-  scroll-behavior: smooth;
-}
-
-/* Supaya section tidak ketindih navbar fixed */
-#about {
-  scroll-margin-top: 80px; /* sesuaikan dengan tinggi navbar kamu */
-}
-
-/*  FOOTER */
-footer {
-  background: #111;
-  color: white;
-  padding: 40px 50px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.footer-links a {
   color: #ffd200;
-  text-decoration: none;
-  margin-right: 15px;
-  font-size: 14px;
+  font-weight: 700;
 }
 
-.footer-links a:hover {
-  text-decoration: underline;
+.card p {
+  color: #555;
+  font-size: 0.9rem;
+  margin-top: 5px;
 }
 
-/*  SECTION FEATURES (3 kartu - 3 kartu, lebih besar) */
+.card.highlight {
+  border: 3px solid #ffd200;
+  transform: scale(1.05);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+}
+
+/* Tentang NongkrongPlanner */
+.about-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 60px;
+  max-width: 1100px;
+  margin: 0 0 50px 0;
+  text-align: left;
+}
+
+.about-image img {
+  width: 420px;
+  height: 420px;
+  border-radius: 40px;
+  object-fit: cover;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.about-text {
+  max-width: 500px;
+}
+
+.about-text h2 {
+  color: #ffd200;
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+.about-text p {
+  color: #444;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+.about-btn {
+  background-color: #ffd200;
+  color: #3d1a0b;
+  padding: 12px 24px;
+  border-radius: 25px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.about-btn:hover {
+  background-color: #ffd300;
+  color: white;
+}
+
+/* ===========================
+   FEATURES SECTION
+=========================== */
 #Features {
   width: 100%;
   min-height: 100vh;
@@ -327,35 +316,38 @@ footer {
 }
 
 .features-content {
-  width: 90%;
-  max-width: 1200px;
+  width: 100%;
+  /* max-width: 1200px; */
   text-align: center;
+  display: flex;
+  justify-content: center;
+  margin: 30px;
 }
 
 .features-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr); /* 3 kartu per baris */
+  grid-template-columns: repeat(3, 1fr);
   gap: 30px;
   margin-top: 50px;
 }
 
 .feature-card {
   background: white;
-  padding: 35px 25px; /* Lebih besar */
+  padding: 35px 25px;
   border-radius: 20px;
-  box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.1);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
 }
 
 .feature-card:hover {
   transform: translateY(-8px);
-  box-shadow: 0px 12px 20px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.2);
 }
 
 .feature-card h3 {
   margin-bottom: 15px;
   color: #ff8a00;
-  font-size: 1.5rem; /* Judul lebih besar */
+  font-size: 1.5rem;
   font-weight: bold;
 }
 
@@ -363,9 +355,37 @@ footer {
   color: #444;
   font-size: 1rem;
 }
-/* RESPONSIVE DESIGN */
 
-/* --- Tablet (max-width: 1024px) --- */
+/* ===========================
+   FOOTER
+=========================== */
+footer {
+  background: #111;
+  color: white;
+  padding: 20px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  color: #ffd200;
+  text-decoration: none;
+  margin-right: 15px;
+  font-size: 14px;
+  transition: text-decoration 0.3s;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+/* ===========================
+   RESPONSIVE DESIGN
+=========================== */
+
+/* Tablet */
 @media (max-width: 1024px) {
   header {
     padding: 15px 30px;
@@ -380,44 +400,25 @@ footer {
     gap: 20px;
   }
 
-  .card-list {
-    flex-wrap: wrap;
-    gap: 20px;
+  .about-container {
+    flex-direction: column;
+    text-align: center;
   }
 
-  .card {
-    width: 160px;
-    height: 260px;
-  }
-
-  .card:hover {
-    width: 200px;
-    height: 280px;
+  .about-text {
+    text-align: center;
   }
 }
 
-/* --- HP ukuran sedang (max-width: 768px) --- */
+/* Mobile */
 @media (max-width: 768px) {
   header {
     padding: 10px 20px;
     flex-wrap: wrap;
   }
 
-  nav ul {
-    gap: 15px;
-  }
-
-  .hero-text {
-    left: 5%;
-    bottom: 25%;
-  }
-
   .hero-text h1 {
     font-size: 32px;
-  }
-
-  #Features {
-    padding: 50px 0;
   }
 
   .features-grid {
@@ -425,37 +426,23 @@ footer {
   }
 
   .card-list {
-    flex-wrap: wrap;
     justify-content: center;
   }
 
-  .card {
-    width: 150px;
-    height: 230px;
-  }
-
-  .card:hover {
-    width: 180px;
-    height: 250px;
-  }
-
   .about-section {
-    padding: 50px 0;
+    padding: 50px 20px;
+  }
+
+  .about-image img {
+    width: 320px;
+    height: 320px;
   }
 }
 
-/* --- HP kecil (max-width: 480px) --- */
+/* Small Mobile */
 @media (max-width: 480px) {
-  header {
-    padding: 10px 15px;
-  }
-
   .logo {
     font-size: 18px;
-  }
-
-  nav ul {
-    gap: 10px;
   }
 
   nav ul li a {
@@ -470,27 +457,13 @@ footer {
     font-size: 14px;
   }
 
-  .about-title {
-    font-size: 1.4rem;
-  }
-
-  .card-list {
-    gap: 15px;
-    flex-wrap: wrap;
-  }
-
   .card {
-    width: 130px;
-    height: 200px;
-  }
-
-  .card:hover {
-    width: 150px;
-    height: 220px;
+    width: 140px;
   }
 
   footer {
     flex-direction: column;
     text-align: center;
+    gap: 10px;
   }
 }

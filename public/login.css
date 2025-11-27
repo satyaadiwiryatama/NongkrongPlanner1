@@ -1,187 +1,202 @@
+/* RESET */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-/* Body dan layout dasar */
 body {
-  background-color: #f8eed3;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  font-family: sans-serif;
-}
-
-/* Header */
-header {
-  background-color: #602d2d;
-  color: white;
-  display: flex;
-  align-items: center;
-  padding: 20px 30px;
-}
-
-/* Ubah bagian logo agar tidak ada lingkaran */
-.logo-section {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.logo {
-  display: none; /* sembunyikan lingkaran */
-}
-
-/* Ubah ukuran font tulisan NongkrongPlanner */
-.logo-section h1 {
-  font-size: 27px;
-  font-weight: bold;
-  color: white;
-}
-
-/* Main */
-main {
-  flex: 1;
+  font-family: "Poppins", sans-serif;
+  height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
-  padding-top: 30px;
-  padding-bottom: 30px;
+  background: url("image/bg1.jpg") center/cover no-repeat;
+  position: relative;
 }
 
-/* Kotak Login */
-.login-box {
-  background-color: #f8eed3;
-  border: 2px solid #0b7e7e;
-  border-radius: 15px;
-  box-shadow: 3px 3px 5px rgba(0, 0, 0, 0.2);
-  width: 330px;
-  padding: 30px 40px;
-  text-align: center;
+/* BACKGROUND BLUR */
+.background::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  backdrop-filter: blur(5px);
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 0;
 }
 
-.login-box form {
+/* CONTAINER */
+.login-container {
+  position: relative;
+  z-index: 1;
   display: flex;
-  flex-direction: column;
-  gap: 15px;
+  align-items: stretch;
+  width: 900px;
+  height: 520px;
+  border-radius: 25px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
 }
 
-/* Input */
-.login-box input[type="text"],
-.login-box input[type="password"] {
-  border: 2px solid #0b7e7e;
-  border-radius: 8px;
-  padding: 10px;
-  outline: none;
+/* KIRI: GAMBAR */
+.image-side {
+  flex: 1;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.image-side img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* KANAN: FORM */
+.form-side {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(25px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 40px;
+}
+
+/* Padding dalam untuk teks & input */
+.form-content {
+  width: 100%;
+  max-width: 320px;
+}
+
+.form-content h2 {
+  color: #222;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.form-content p {
+  color: #555;
+  margin-bottom: 25px;
+}
+
+/* INPUT */
+.form-content input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 2px solid rgba(180, 180, 180, 0.6);
+  border-radius: 10px;
   font-size: 14px;
+  background-color: rgba(255, 255, 255, 0.9);
+  outline: none;
+  transition: 0.3s;
 }
 
-.login-box input:focus {
-  border-color: #602d2d;
+.form-content input:focus {
+  border-color: #ff8a00;
 }
 
-/* Options */
-.options {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 12px;
+/* FORGOT LINK */
+.forgot {
+  text-align: right;
+  margin-bottom: 20px;
 }
 
-.options a {
+.forgot a {
+  color: #333;
+  font-size: 13px;
   text-decoration: none;
-  color: #602d2d;
 }
 
-.options label {
-  display: flex;
-  align-items: center;
-  gap: 3px;
+.forgot a:hover {
+  color: #ff8a00;
 }
 
-/* Tombol Login */
-button {
-  background-color: #d68648;
-  color: black;
-  border: 2px solid #602d2d;
-  border-radius: 8px;
-  padding: 10px;
-  font-size: 16px;
-  font-weight: bold;
+/* BUTTON LOGIN */
+.login-btn {
+  width: 100%;
+  padding: 12px;
+  background: #ff8a00;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
   cursor: pointer;
   transition: 0.3s;
 }
 
-button:hover {
-  background-color: #c6733d;
+.login-btn:hover {
+  background: #e67700;
 }
 
-/* Register link */
-.register-exit {
-  font-size: 12px;
-  margin-top: 5px;
-}
-
-.register-exit a {
-  color: #602d2d;
-  text-decoration: none;
-  font-weight: bold;
-}
-
-/* Footer */
-footer {
-  background-color: #f8eed3;
-  color: #602d2d;
-  padding: 15px 30px;
-  border-top: 2px solid #0b7e7e;
-}
-
-.footer-inner {
+/* BUTTON GOOGLE */
+.google-btn {
+  width: 100%;
+  margin-top: 10px;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  background: #fff;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s;
 }
 
-.footer-links {
-  display: flex;
-  gap: 25px;
+.google-btn img {
+  width: 18px;
+  height: 18px;
 }
 
-.footer-links a {
-  color: #602d2d;
+.google-btn:hover {
+  background: #f3f3f3;
+}
+
+/* REGISTER TEXT */
+.register-text {
+  margin-top: 15px;
+  font-size: 14px;
+  color: #333;
+  text-align: center;
+}
+
+.register-text a {
+  color: #ff8a00;
+  font-weight: 600;
   text-decoration: none;
-  font-size: 14px;
 }
 
-.footer-right p {
-  font-size: 14px;
+.register-text a:hover {
+  text-decoration: underline;
 }
 
-/* Responsif */
-@media (max-width: 480px) {
-  .login-box {
-    width: 90%;
-  }
-
-  .footer-inner {
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .login-container {
     flex-direction: column;
-    text-align: center;
-    gap: 10px;
-  }
-}
-
-/* Responsif */
-@media (max-width: 480px) {
-  .login-box {
     width: 90%;
-    padding: 25px;
+    height: auto;
   }
 
-  .footer-inner {
-    flex-direction: column;
-    text-align: center;
-    gap: 10px;
+  .image-side {
+    padding: 10px;
+  }
+
+  .form-side {
+    padding: 30px;
+  }
+
+  .form-content {
+    max-width: 100%;
   }
 }
